@@ -1,0 +1,1533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Dev Realm Studios is a game development studio building gameplay systems and UI in Unity, Unreal Engine and Godot. Gameplay programming, UI/UX, level design, multiplayer, mobile, VR and demo finishing." />
+<link rel="icon" href="logo-mark.png" />
+<title>Dev Realm Studios — Game Development Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#060606; --bg2:#0a0a0b; --panel:#101012; --panel2:#141416;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --silver:#eceef0; --body:#c3c7cd; --muted:#9aa0a8; --faint:#6e747e;
+  --orange:#e07b2a; --orange2:#f6a23c; --orange-soft:rgba(224,123,42,.12);
+  --radius:18px; --max:1240px; --nav-h:72px;
+  --font:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px)}
+body{margin:0;background:var(--bg);color:var(--body);font-family:var(--font);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+::selection{background:var(--orange);color:#140a02}
+.wrap{width:min(var(--max),100% - 48px);margin-inline:auto}
+section{position:relative}
+.eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--orange2);display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.eyebrow::before{content:"";width:36px;height:1px;background:linear-gradient(90deg,transparent,var(--orange))}
+h1,h2,h3{color:var(--silver);line-height:1.04;margin:0;font-weight:850;letter-spacing:-.015em}
+h2{font-size:clamp(2rem,4.4vw,3.3rem)}
+h2 .accent,h1 .accent{background:linear-gradient(92deg,var(--orange) 10%,var(--orange2) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(1.02rem,1.6vw,1.16rem);color:var(--muted);max-width:62ch;margin:18px 0 0}
+.section-pad{padding:clamp(76px,10vw,128px) 0}
+.section-head{max-width:820px;margin-bottom:clamp(40px,6vw,64px)}
+.section-head.split{max-width:none;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:end}
+.section-head.split .lede{margin-top:0;justify-self:end}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:14px 28px;border-radius:999px;font-weight:700;font-size:.98rem;border:1px solid transparent;cursor:pointer;transition:transform .25s ease,background .25s ease,border-color .25s ease,color .25s ease;white-space:nowrap}
+.btn svg{width:17px;height:17px;flex:none;transition:transform .25s ease}
+.btn:hover svg{transform:translateX(3px)}
+.btn-primary{background:linear-gradient(92deg,var(--orange),var(--orange2));color:#180b02;box-shadow:0 12px 34px -12px rgba(224,123,42,.65)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.03);border-color:var(--line2);color:var(--silver)}
+.btn-ghost:hover{border-color:rgba(246,162,60,.55);color:#fff;transform:translateY(-2px)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border:1px solid var(--line);border-radius:999px;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:rgba(255,255,255,.02)}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--orange2);flex:none}
+
+/* ---------- Nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;height:var(--nav-h);transition:background .3s ease,border-color .3s ease;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(6,6,6,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:var(--line)}
+.nav-inner{height:100%;display:flex;align-items:center;gap:36px}
+.brand{display:flex;align-items:center;gap:13px;min-height:48px;flex:none}
+.brand img{height:38px;width:auto}
+.brand-text{line-height:1.05}
+.brand-text strong{display:block;color:var(--silver);font-weight:850;letter-spacing:.14em;font-size:.92rem}
+.brand-text strong em{font-style:normal;color:var(--orange2)}
+.brand-text span{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.52em;color:var(--faint);margin-top:3px}
+.nav-links{display:flex;gap:6px;margin-left:auto}
+.nav-links a{padding:12px 15px;min-height:44px;display:inline-flex;align-items:center;font-weight:600;font-size:.94rem;color:var(--muted);border-radius:999px;transition:color .2s,background .2s}
+.nav-links a:hover{color:#fff}
+.nav-links a.active{color:var(--orange2)}
+.nav-cta{margin-left:10px;min-height:46px;padding:11px 22px;font-size:.92rem}
+.burger{display:none;margin-left:auto;width:48px;height:48px;border:1px solid var(--line2);border-radius:12px;background:rgba(255,255,255,.03);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.burger span{display:block;width:20px;height:2px;background:var(--silver);transition:transform .3s,opacity .3s}
+.burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:var(--nav-h) 0 auto 0;z-index:99;background:rgba(8,8,9,.97);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:14px 24px 28px}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:flex;justify-content:space-between;align-items:center;padding:16px 4px;min-height:54px;font-size:1.12rem;font-weight:700;color:var(--silver);border-bottom:1px solid var(--line)}
+.mobile-menu a small{font-family:var(--mono);font-size:.68rem;color:var(--orange2);letter-spacing:.2em}
+.mobile-menu .btn{width:100%;justify-content:center;margin-top:20px}
+
+/* ---------- Hero ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--nav-h) + 56px) 0 0;overflow:hidden;background:radial-gradient(900px 560px at 82% 8%,rgba(224,123,42,.14),transparent 62%),radial-gradient(760px 520px at 8% 90%,rgba(224,123,42,.07),transparent 60%),var(--bg)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 90% 80% at 50% 40%,#000 30%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 40%,#000 30%,transparent 78%)}
+#embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,6vw,84px);align-items:center}
+.hero h1{font-size:clamp(2.85rem,5.7vw,4.95rem);font-weight:900;letter-spacing:-.025em}
+.hero h1 .thin{display:block;color:var(--muted);font-weight:650;font-size:.47em;letter-spacing:-.01em;margin-top:16px;line-height:1.18}
+.hero-sub{margin:26px 0 0;font-size:clamp(1.04rem,1.7vw,1.2rem);color:var(--muted);max-width:54ch}
+.hero-sub strong{color:var(--silver);font-weight:700}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.hero-proof{display:flex;flex-wrap:wrap;gap:10px;margin-top:38px}
+.hero-visual{position:relative}
+.hero-frame{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 44px 90px -34px rgba(0,0,0,.9),0 0 0 1px rgba(224,123,42,.08)}
+.hero-frame img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.hero-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(4,4,5,.72))}
+.hero-caption{position:absolute;left:20px;right:20px;bottom:16px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.hero-caption strong{display:block;color:#fff;font-size:1rem;line-height:1.3}
+.hero-caption span{font-family:var(--mono);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--orange2)}
+.hero-card{position:absolute;right:-18px;bottom:-44px;width:min(56%,340px);border-radius:16px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 34px 70px -24px rgba(0,0,0,.92)}
+.hero-card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.hero-badge{position:absolute;top:-20px;left:-16px;z-index:3;display:flex;align-items:center;gap:12px;background:rgba(14,14,16,.92);border:1px solid var(--line2);border-radius:14px;padding:12px 18px 12px 14px;box-shadow:0 24px 50px -20px rgba(0,0,0,.9)}
+.hero-badge img{height:34px;width:auto}
+.hero-badge strong{display:block;color:var(--silver);font-size:.86rem;line-height:1.25}
+.hero-badge span{font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.hero-bar{position:relative;margin-top:clamp(72px,9vw,110px);border-top:1px solid var(--line);background:rgba(255,255,255,.014)}
+.hero-bar-inner{display:grid;grid-template-columns:repeat(4,1fr)}
+.hero-stat{padding:26px 28px;border-left:1px solid var(--line)}
+.hero-stat:first-child{border-left:0;padding-left:0}
+.hero-stat strong{display:block;color:var(--silver);font-size:1.28rem;font-weight:850;line-height:1.15}
+.hero-stat strong em{font-style:normal;color:var(--orange2)}
+.hero-stat span{display:block;margin-top:5px;font-size:.88rem;color:var(--faint);line-height:1.45}
+
+/* ---------- Marquee ---------- */
+.marquee{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:18px 0}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scroll 34s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee span{display:inline-flex;align-items:center;gap:34px;padding-right:34px;font-family:var(--mono);font-size:.8rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.marquee span::after{content:"◆";color:var(--orange);font-size:.55rem}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- Services ---------- */
+.services{background:linear-gradient(180deg,var(--bg),var(--bg2) 30%,var(--bg))}
+.service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.service{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px 26px;transition:transform .3s ease,border-color .3s ease,background .3s ease;display:flex;flex-direction:column}
+.service:hover{transform:translateY(-5px);border-color:rgba(246,162,60,.45);background:var(--panel2)}
+.service-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px}
+.service-icon{width:50px;height:50px;border-radius:14px;background:var(--orange-soft);border:1px solid rgba(224,123,42,.3);display:grid;place-items:center;color:var(--orange2)}
+.service-icon svg{width:24px;height:24px}
+.service-num{font-family:var(--mono);font-size:.72rem;color:var(--faint);letter-spacing:.2em}
+.service h3{font-size:1.14rem;line-height:1.28;margin-bottom:10px}
+.service p{margin:0;font-size:.94rem;color:var(--muted);line-height:1.6;flex:1}
+.service-tags{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);line-height:1.9}
+.service-tags b{color:var(--orange2);font-weight:600}
+.also{margin-top:16px;border:1px dashed rgba(246,162,60,.35);border-radius:var(--radius);padding:24px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;background:rgba(224,123,42,.04)}
+.also strong{color:var(--silver);font-size:1rem}
+.also p{margin:0;color:var(--muted);font-size:.95rem;flex:1;min-width:260px}
+
+/* ---------- Work ---------- */
+.case{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,64px);align-items:center;padding:clamp(34px,5vw,54px) 0;border-top:1px solid var(--line)}
+.case.flip{grid-template-columns:.85fr 1.15fr}
+.case.flip .case-media{order:2}
+.case-media{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line2);cursor:zoom-in;background:var(--panel)}
+.case-media img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .6s ease}
+.case-media:hover img{transform:scale(1.035)}
+.case-media .zoom{position:absolute;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;background:rgba(8,8,9,.82);border:1px solid var(--line2);display:grid;place-items:center;color:#fff;opacity:0;transition:opacity .25s}
+.case-media:hover .zoom,.case-media:focus-visible .zoom{opacity:1}
+.case-media .zoom svg{width:18px;height:18px}
+.case-kicker{font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--orange2);margin:0 0 14px}
+.case h3{font-size:clamp(1.7rem,3vw,2.4rem);margin-bottom:16px}
+.case p{color:var(--muted);margin:0 0 14px}
+.case-list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:11px}
+.case-list li{display:flex;gap:12px;align-items:flex-start;font-size:.97rem;color:var(--body)}
+.case-list svg{width:19px;height:19px;flex:none;color:var(--orange2);margin-top:3px}
+.case-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+.gallery-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;margin:clamp(48px,7vw,76px) 0 28px;padding-top:clamp(40px,6vw,60px);border-top:1px solid var(--line)}
+.gallery-head h3{font-size:clamp(1.5rem,2.6vw,2rem)}
+.gallery-head p{margin:6px 0 0;color:var(--faint);font-size:.94rem}
+.filters{display:flex;flex-wrap:wrap;gap:9px}
+.filter{min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--muted);font-weight:650;font-size:.9rem;cursor:pointer;transition:all .22s}
+.filter:hover{color:#fff;border-color:rgba(246,162,60,.5)}
+.filter[aria-pressed="true"]{background:linear-gradient(92deg,var(--orange),var(--orange2));border-color:transparent;color:#180b02}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.shot{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--panel);cursor:zoom-in;padding:0;text-align:left;color:inherit}
+.shot img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .55s ease}
+.shot:hover img{transform:scale(1.045)}
+.shot figcaption{position:absolute;inset:auto 0 0 0;padding:44px 18px 15px;background:linear-gradient(180deg,transparent,rgba(3,3,4,.88));display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.shot figcaption strong{color:#fff;font-size:.94rem;line-height:1.35}
+.shot figcaption span{font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--orange2);white-space:nowrap}
+.shot[hidden]{display:none}
+
+/* ---------- Captures ---------- */
+.capture-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.capture{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.capture.featured{grid-column:1/-1}
+.capture.wide{grid-column:1/-1}
+.capture-media{position:relative;background:#000;aspect-ratio:72/43}
+.capture.wide .capture-media{aspect-ratio:16/7}
+.capture-media video{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.capture-play{position:absolute;inset:0;width:100%;height:100%;border:0;background:linear-gradient(180deg,rgba(4,4,5,.08),rgba(4,4,5,.42));cursor:pointer;display:grid;place-items:center;transition:opacity .3s}
+.capture-play .disc{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--orange2));display:grid;place-items:center;color:#180b02;box-shadow:0 18px 44px -12px rgba(224,123,42,.75);transition:transform .25s ease}
+.capture-play:hover .disc{transform:scale(1.07)}
+.capture-play svg{width:30px;height:30px;margin-left:4px}
+.capture.playing .capture-play{opacity:0;pointer-events:none}
+.capture-bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:6px;padding:26px 12px 10px;background:linear-gradient(180deg,transparent,rgba(3,3,4,.86));opacity:0;transition:opacity .25s}
+.capture.started:hover .capture-bar,.capture.started:focus-within .capture-bar,.capture.started.paused .capture-bar{opacity:1}
+.capture-bar button{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center}
+.capture-bar button:hover{background:rgba(255,255,255,.14);color:var(--orange2)}
+.capture-bar button svg{width:20px;height:20px}
+.capture-time{font-family:var(--mono);font-size:.72rem;color:var(--body);white-space:nowrap;padding:0 4px}
+.capture-track{flex:1;height:44px;display:flex;align-items:center;cursor:pointer;background:none;border:0;padding:0}
+.capture-track .rail{position:relative;width:100%;height:5px;border-radius:99px;background:rgba(255,255,255,.22)}
+.capture-track .fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:99px;background:linear-gradient(90deg,var(--orange),var(--orange2))}
+.capture figcaption{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:20px 22px 22px}
+.capture figcaption .kick{font-family:var(--mono);font-size:.66rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--orange2);display:block;margin-bottom:7px}
+.capture figcaption strong{color:var(--silver);font-size:1.12rem;line-height:1.3;display:block}
+.capture figcaption p{margin:7px 0 0;color:var(--muted);font-size:.94rem;line-height:1.6;max-width:56ch}
+.capture-dur{flex:none;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:6px 12px;margin-top:2px}
+
+/* ---------- Genres ---------- */
+.genres{background:var(--bg2);border-block:1px solid var(--line)}
+.genre-list{border-top:1px solid var(--line)}
+.genre{display:grid;grid-template-columns:64px 1fr 1.3fr auto;gap:28px;align-items:center;padding:30px 10px;border-bottom:1px solid var(--line);transition:background .25s,padding .25s}
+.genre:hover{background:rgba(224,123,42,.045);padding-left:22px}
+.genre-num{font-family:var(--mono);color:var(--faint);font-size:.8rem;letter-spacing:.16em}
+.genre h3{font-size:clamp(1.3rem,2.4vw,1.8rem)}
+.genre p{margin:0;color:var(--muted);font-size:.97rem}
+.genre-arrow{width:46px;height:46px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;color:var(--faint);transition:all .25s}
+.genre:hover .genre-arrow{background:var(--orange);border-color:var(--orange);color:#180b02;transform:rotate(-38deg)}
+.genre-arrow svg{width:18px;height:18px}
+
+/* ---------- Process ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:step}
+.step{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:32px 26px 28px;overflow:hidden}
+.step::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--orange),transparent)}
+.step-num{font-family:var(--mono);font-size:.74rem;font-weight:600;letter-spacing:.26em;color:var(--orange2);text-transform:uppercase}
+.step h3{font-size:1.24rem;margin:16px 0 11px;line-height:1.3}
+.step p{margin:0;color:var(--muted);font-size:.95rem}
+.step .deliver{margin-top:20px;padding-top:15px;border-top:1px solid var(--line);font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);line-height:1.85}
+.step .deliver b{color:var(--silver);font-weight:600}
+.trust{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.trust-item{display:flex;gap:18px;padding:28px;border:1px solid rgba(246,162,60,.28);border-radius:var(--radius);background:linear-gradient(150deg,rgba(224,123,42,.09),rgba(224,123,42,.02))}
+.trust-item svg{width:27px;height:27px;flex:none;color:var(--orange2);margin-top:3px}
+.trust-item h3{font-size:1.06rem;margin-bottom:7px}
+.trust-item p{margin:0;color:var(--muted);font-size:.93rem}
+
+/* ---------- About ---------- */
+.about{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,80px);align-items:center}
+.about-media{position:relative}
+.about-media .frame{border-radius:22px;overflow:hidden;border:1px solid var(--line2);background:#000}
+.about-media img{width:100%;aspect-ratio:1080/850;object-fit:contain;background:#000}
+.about-media::after{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid rgba(246,162,60,.35);border-radius:22px;z-index:-1}
+.about-copy p{color:var(--muted);margin:0 0 16px}
+.about-copy p strong{color:var(--silver)}
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.who div{border-top:2px solid var(--orange);padding-top:16px}
+.who strong{display:block;color:var(--silver);font-size:.99rem;line-height:1.35;margin-bottom:6px}
+.who span{font-size:.9rem;color:var(--faint);line-height:1.55;display:block}
+.engine-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+
+/* ---------- FAQ ---------- */
+.faq-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(40px,6vw,80px);align-items:start}
+.faq-side{position:sticky;top:calc(var(--nav-h) + 28px)}
+.faq-side .btn{margin-top:28px}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item:first-child{border-top:1px solid var(--line)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:22px;padding:25px 4px;min-height:56px;background:none;border:0;cursor:pointer;text-align:left;color:var(--silver);font-size:1.08rem;font-weight:700;line-height:1.4}
+.faq-q .plus{flex:none;width:38px;height:38px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;color:var(--orange2);transition:transform .3s,background .3s,color .3s}
+.faq-q .plus svg{width:16px;height:16px}
+.faq-item.open .faq-q .plus{transform:rotate(45deg);background:var(--orange);color:#180b02;border-color:var(--orange)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .38s ease}
+.faq-a p{margin:0;padding:0 52px 26px 4px;color:var(--muted);font-size:.98rem}
+
+/* ---------- Contact ---------- */
+.contact{background:radial-gradient(820px 520px at 88% 0%,rgba(224,123,42,.12),transparent 60%),var(--bg2);border-top:1px solid var(--line)}
+.contact-grid{display:grid;grid-template-columns:.86fr 1.14fr;gap:clamp(40px,6vw,72px);align-items:start}
+.contact-cards{display:grid;gap:13px;margin-top:36px}
+.contact-card{display:flex;align-items:center;gap:18px;padding:20px 22px;min-height:72px;border:1px solid var(--line);border-radius:16px;background:var(--panel);transition:border-color .25s,transform .25s}
+a.contact-card:hover{border-color:rgba(246,162,60,.5);transform:translateY(-2px)}
+.contact-card .ic{width:48px;height:48px;flex:none;border-radius:13px;background:var(--orange-soft);border:1px solid rgba(224,123,42,.3);display:grid;place-items:center;color:var(--orange2)}
+.contact-card .ic svg{width:22px;height:22px}
+.contact-card small{display:block;font-family:var(--mono);font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--faint)}
+.contact-card strong{display:block;color:var(--silver);font-size:1rem;line-height:1.4;overflow-wrap:anywhere}
+.contact-card .go{margin-left:auto;color:var(--faint);flex:none}
+.contact-card .go svg{width:18px;height:18px}
+.next-steps{margin-top:30px;padding:24px;border:1px dashed rgba(246,162,60,.35);border-radius:16px;background:rgba(224,123,42,.04)}
+.next-steps h3{font-size:1rem;margin-bottom:12px}
+.next-steps ol{margin:0;padding-left:20px;color:var(--muted);font-size:.94rem;display:grid;gap:7px}
+.form-panel{background:var(--panel);border:1px solid var(--line2);border-radius:22px;padding:clamp(26px,4vw,42px);box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+.form-panel h3{font-size:1.55rem;margin-bottom:8px}
+.form-panel>p{margin:0 0 28px;color:var(--muted);font-size:.96rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:grid;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.field label em{font-style:normal;color:var(--orange2)}
+.field input,.field select,.field textarea{width:100%;min-height:52px;padding:13px 16px;border-radius:12px;border:1px solid var(--line2);background:#0b0b0d;color:var(--silver);outline:none;transition:border-color .2s,box-shadow .2s;appearance:none}
+.field textarea{min-height:132px;resize:vertical;line-height:1.6}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23f6a23c' stroke-width='2.4'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:44px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(224,123,42,.18)}
+.field input::placeholder,.field textarea::placeholder{color:#565c66}
+.form-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:26px}
+.form-actions .btn{flex:1;justify-content:center;min-width:210px}
+.form-note{margin:18px 0 0;font-size:.86rem;color:var(--faint);text-align:center}
+.form-status{display:none;margin-top:18px;padding:15px 18px;border-radius:12px;font-size:.94rem;line-height:1.55}
+.form-status.show{display:block}
+.form-status.ok{background:rgba(224,123,42,.1);border:1px solid rgba(246,162,60,.4);color:#ffd9ae}
+.form-status.err{background:rgba(220,60,40,.1);border:1px solid rgba(220,80,60,.45);color:#ffb4a6}
+.field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:rgba(220,80,60,.75);box-shadow:0 0 0 3px rgba(220,60,40,.15)}
+.copy-email{width:100%;text-align:left;font:inherit;cursor:pointer;color:inherit}
+button.contact-card:hover{border-color:rgba(246,162,60,.5);transform:translateY(-2px)}
+.copy-email .go{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--orange2)}
+.send-panel{display:none;margin-top:22px;padding:22px;border:1px solid rgba(246,162,60,.45);border-radius:16px;background:rgba(224,123,42,.06)}
+.send-panel.show{display:block}
+.send-panel h4{margin:0 0 8px;font-size:1.12rem;color:var(--silver)}
+.send-panel>p{margin:0 0 18px;color:var(--muted);font-size:.94rem}
+.send-options{display:grid;gap:11px}
+.send-options .btn{justify-content:center;width:100%;white-space:normal;text-align:center}
+.send-alt{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.brief-preview{width:100%;min-height:150px;margin-top:18px;padding:14px 16px;border-radius:12px;border:1px solid var(--line2);background:#0b0b0d;color:var(--muted);font-size:.9rem;line-height:1.6;resize:vertical}
+.send-panel label{display:block;margin-top:18px;font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:560px){.send-alt{grid-template-columns:1fr}}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);background:#040404;padding:64px 0 0}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:44px;padding-bottom:52px}
+.footer-brand img{height:56px;width:auto;margin-bottom:18px}
+.footer-brand p{margin:0;color:var(--faint);font-size:.94rem;max-width:34ch}
+footer h4{margin:0 0 18px;font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--orange2)}
+.footer-links{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.footer-links a{display:inline-flex;align-items:center;min-height:40px;color:var(--muted);font-size:.95rem;transition:color .2s}
+.footer-links a:hover{color:#fff}
+.footer-bottom{border-top:1px solid var(--line);padding:24px 0 calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;color:var(--faint);font-size:.86rem}
+.footer-bottom .mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+
+/* ---------- Lightbox ---------- */
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(3,3,4,.94);backdrop-filter:blur(10px);display:none;flex-direction:column;padding:22px}
+.lightbox.open{display:flex}
+.lb-top{display:flex;justify-content:space-between;align-items:center;gap:18px;max-width:1180px;width:100%;margin:0 auto 16px}
+.lb-top strong{color:#fff;font-size:1.02rem}
+.lb-top span{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--orange2);margin-bottom:3px}
+.lb-btn{width:50px;height:50px;flex:none;border-radius:50%;border:1px solid var(--line2);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.lb-btn:hover{background:var(--orange);border-color:var(--orange);color:#180b02}
+.lb-btn svg{width:20px;height:20px}
+.lb-stage{flex:1;display:flex;align-items:center;justify-content:center;gap:16px;max-width:1180px;width:100%;margin:0 auto;min-height:0}
+.lb-stage img{max-width:calc(100% - 132px);max-height:100%;border-radius:16px;border:1px solid var(--line2);object-fit:contain}
+.lb-count{text-align:center;font-family:var(--mono);font-size:.74rem;letter-spacing:.24em;color:var(--faint);margin-top:16px}
+
+/* ---------- Reveal (content is visible even if the observer never fires) ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.reveal.in{animation:rise .7s ease both}
+.reveal.in.d1{animation-delay:.08s}.reveal.in.d2{animation-delay:.16s}.reveal.in.d3{animation-delay:.24s}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1080px){
+  .service-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1.2fr 1fr 1fr}
+}
+@media(max-width:920px){
+  .nav-links,.nav-cta{display:none}
+  .burger{display:flex}
+  .hero{padding-top:calc(var(--nav-h) + 40px)}
+  .hero-grid{grid-template-columns:1fr;gap:64px}
+  .hero-visual{max-width:640px}
+  .hero-bar-inner{grid-template-columns:repeat(2,1fr)}
+  .hero-stat{padding:22px 20px}
+  .hero-stat:nth-child(odd){border-left:0;padding-left:0}
+  .hero-stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .section-head.split{grid-template-columns:1fr}
+  .section-head.split .lede{justify-self:start}
+  .case,.case.flip{grid-template-columns:1fr}
+  .case.flip .case-media{order:0}
+  .capture-grid{grid-template-columns:1fr}
+  .capture.wide .capture-media{aspect-ratio:72/43}
+  .genre{grid-template-columns:44px 1fr auto}
+  .genre p{grid-column:2/3}
+  .genre-arrow{display:none}
+  .trust{grid-template-columns:1fr}
+  .about-grid,.faq-grid,.contact-grid{grid-template-columns:1fr}
+  .faq-side{position:static}
+  .about-media{max-width:520px}
+}
+@media(max-width:600px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 40px)}
+  .brand-text span{display:none}
+  .hero h1{font-size:clamp(2.55rem,12.5vw,3.4rem)}
+  .hero-actions .btn{flex:1;justify-content:center;min-width:160px}
+  .hero-badge{left:8px;top:-18px;padding:9px 14px 9px 11px}
+  .hero-badge img{height:27px}
+  .hero-card{right:8px;bottom:-36px;width:58%}
+  .service-grid,.steps,.gallery,.who{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:34px}
+  .footer-brand{grid-column:1/-1}
+  .faq-a p{padding-right:4px}
+  .lb-stage img{max-width:100%}
+  .lb-stage{gap:0;position:relative}
+  .lb-stage .lb-btn{position:absolute;bottom:14px;z-index:2;background:rgba(8,8,9,.85)}
+  #lbPrev{left:12px}#lbNext{right:12px}
+  .genre{grid-template-columns:36px 1fr;padding:24px 2px}
+  .genre:hover{padding-left:8px}
+  .genre p{grid-column:2/3}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal.in{animation:none}
+  .marquee-track{animation:none}
+}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="Dev Realm Studios, back to top">
+      <img src="logo-mark.png" alt="" />
+      <span class="brand-text"><strong>DEV<em>_</em>REALM</strong><span>STUDIOS</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="#contact">Start a project
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services">Services <small>01</small></a>
+  <a href="#work">Work <small>02</small></a>
+  <a href="#process">Process <small>03</small></a>
+  <a href="#about">About <small>04</small></a>
+  <a href="#faq">FAQ <small>05</small></a>
+  <a href="#contact">Contact <small>06</small></a>
+  <a class="btn btn-primary" href="#contact">Start a project</a>
+</div>
+
+<main id="top">
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Game development studio</p>
+        <h1>Relentless quality.<br /><span class="accent">Precision craft.</span>
+          <span class="thin">End to end game development, from first playable build to finished demo.</span>
+        </h1>
+        <p class="hero-sub">Dev Realm Studios builds <strong>gameplay systems and UI</strong> in Unity, Unreal Engine and Godot. Bring us a prototype to build, a demo to finish, or a system that needs solving. We start small, show playable proof, and keep every step clear.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Start a project
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="#work">See selected work</a>
+        </div>
+        <div class="hero-proof">
+          <span class="chip"><i></i>Unity</span>
+          <span class="chip"><i></i>Unreal Engine</span>
+          <span class="chip"><i></i>Godot</span>
+          <span class="chip"><i></i>PC · Mobile · VR</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-badge">
+          <img src="logo-mark.png" alt="" />
+          <div><strong>Dev Realm Studios</strong><span>Systems · UI · Worlds</span></div>
+        </div>
+        <div class="hero-frame">
+          <img src="dev-realm-rpg-ui-ingame-hud.jpg" alt="Dark fantasy RPG in-game HUD concept with minimap, compass, health bar and ability slots" />
+          <div class="hero-caption">
+            <div><span>Selected work</span><strong>RPG Game UI / UX concept</strong></div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="dev-realm-mobile-ui-boss-fight.jpg" alt="Mobile action RPG boss fight HUD concept with touch controls and skill bar" />
+        </div>
+      </div>
+    </div>
+    <div class="hero-bar">
+      <div class="hero-bar-inner">
+        <div class="hero-stat"><strong>3 <em>engines</em></strong><span>Unity, Unreal Engine and Godot, matched to your project</span></div>
+        <div class="hero-stat"><strong>Every <em>department</em></strong><span>Programming, UI, levels, tools, multiplayer, mobile and VR</span></div>
+        <div class="hero-stat"><strong>Playable <em>first</em></strong><span>A small first build you can play before committing further</span></div>
+        <div class="hero-stat"><strong>Clear <em>terms</em></strong><span>Scope and terms in writing before build work begins</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>Gameplay Programming</span><span>UI / UX</span><span>Level Design</span><span>Multiplayer</span><span>Mobile</span><span>VR</span><span>Tools</span><span>VFX Systems</span><span>Optimization</span><span>Demo Finishing</span>
+  </div>
+</div>
+
+<!-- ================= SERVICES ================= -->
+<section class="services section-pad" id="services">
+  <div class="wrap">
+    <div class="section-head split reveal">
+      <div>
+        <p class="eyebrow">What we do</p>
+        <h2>One studio across <span class="accent">every department</span> your game needs.</h2>
+      </div>
+      <p class="lede">Programming and systems sit at the core. Around that core we cover the design, interface and finishing work that turns a build into a game people can actually play. Take one service, or hand us the whole slice.</p>
+    </div>
+    <div class="service-grid">
+      <article class="service reveal">
+        <div class="service-top"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></div><span class="service-num">/ 01</span></div>
+        <h3>Gameplay Programming</h3>
+        <p>Movement, combat, enemy behaviour, quests, inventory and progression. The systems players feel every second, built clean and tunable.</p>
+        <div class="service-tags"><b>Core</b> · Combat · AI · Quests · Systems</div>
+      </article>
+      <article class="service reveal d1">
+        <div class="service-top"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/></svg></div><span class="service-num">/ 02</span></div>
+        <h3>UI / UX Design &amp; Implementation</h3>
+        <p>HUDs, menus, inventory, shops and settings, designed and built in engine for mouse, controller and touch. Readable at a glance, in your game's voice.</p>
+        <div class="service-tags"><b>Core</b> · HUD · Menus · Touch · Controller</div>
+      </article>
+      <article class="service reveal d2">
+        <div class="service-top"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20 3 17V4l6 3 6-3 6 3v13l-6-3-6 3Z"/><path d="M9 7v13M15 4v13"/></svg></div><span class="service-num">/ 03</span></div>
+        <h3>Level Design</h3>
+        <p>From greybox blockout to playable spaces with encounters, pacing and readable routes. Levels that teach, test and reward in the right order.</p>
+        <div class="service-tags">Blockout · Encounters · Pacing</div>
+      </article>
+      <article class="service reveal d3">
+        <div class="service-top"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="8" r="3"/><circle cx="10" cy="18" r="3"/><path d="m8.5 7.5 6.5.3M7.3 8.7l1.6 6.4M16.4 10.6l-4.2 4.9"/></svg></div><span class="service-num">/ 04</span></div>
+        <h3>Multiplayer Systems</h3>
+        <p>Sessions, lobbies and replication aware gameplay for co-op and versus. Built so the second player feels as good as the first.</p>
+        <div class="service-tags">Co-op · Sessions · Replication</div>
+      </article>
+      <article class="service reveal">
+        <div class="service-top"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg></div><span class="service-num">/ 05</span></div>
+        <h3>Mobile &amp; VR Development</h3>
+        <p>Touch first controls, honest performance budgets and comfort conscious VR interaction. Games that run well on the hardware players own.</p>
+        <div class="service-tags">Touch · Performance · Comfort</div>
+      </article>
+      <article class="service reveal d1">
+        <div class="service-top"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg></div><span class="service-num">/ 06</span></div>
+        <h3>Tools &amp; Editor Utilities</h3>
+        <p>Custom editors, importers and pipeline helpers that give your team hours back every week. Small tools, serious leverage.</p>
+        <div class="service-tags">Pipelines · Editors · Automation</div>
+      </article>
+      <article class="service reveal d2">
+        <div class="service-top"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg></div><span class="service-num">/ 07</span></div>
+        <h3>Technical Art, VFX &amp; Animation Systems</h3>
+        <p>Shader and material support, effects systems and animation state machines that make actions read clearly and feel powerful.</p>
+        <div class="service-tags">Shaders · Effects · State Machines</div>
+      </article>
+      <article class="service reveal d3">
+        <div class="service-top"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg></div><span class="service-num">/ 08</span></div>
+        <h3>Optimization, Porting, QA &amp; Demo Finishing</h3>
+        <p>Profiling, platform builds, bug fixing and the final polish pass. We take promising builds across the line to something you can ship or show.</p>
+        <div class="service-tags">Profiling · Ports · Polish</div>
+      </article>
+    </div>
+    <div class="also reveal">
+      <strong>Not sure which department your problem lives in?</strong>
+      <p>Describe the problem in plain words. We will tell you honestly whether it is work we can deliver well, and what a small first step would look like.</p>
+      <a class="btn btn-ghost" href="#contact">Describe your project</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section class="section-pad" id="work" style="padding-top:clamp(64px,8vw,96px)">
+  <div class="wrap">
+    <div class="section-head split reveal">
+      <div>
+        <p class="eyebrow">Selected work</p>
+        <h2>Gameplay you can watch. <span class="accent">Interfaces you can judge.</span></h2>
+      </div>
+      <p class="lede">A selection of eight gameplay and environment captures we can share publicly, followed by two UI concept suites: a dark fantasy RPG interface for PC, and a full touch interface for a mobile action RPG. Most of our work is delivered under NDA, so this showcase samples our capability rather than listing every project. Press play on any capture, and click any screen to view it up close.</p>
+    </div>
+
+    <div class="gallery-head reveal" style="margin-top:0;padding-top:0;border-top:0">
+      <div>
+        <h3>Gameplay captures</h3>
+        <p>A display selection from builds in progress, across action, racing and environment work. Deeper work can be discussed under NDA where appropriate.</p>
+      </div>
+    </div>
+    <div class="capture-grid">
+      <figure class="capture featured reveal">
+        <div class="capture-media">
+          <video preload="none" playsinline loop poster="dev-realm-farmstead-poster.jpg" aria-label="Farmstead exploration gameplay capture">
+            <source src="dev-realm-farmstead-capture.mp4" type="video/mp4" />
+          </video>
+          <button class="capture-play" aria-label="Play farmstead exploration capture"><span class="disc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span></button>
+          <div class="capture-bar"></div>
+        </div>
+        <figcaption>
+          <div><span class="kick">Environment · Third person</span><strong>Farmstead exploration</strong>
+          <p>Environment exploration capture: third person movement through a rural farmstead, from muddy yard and forest path to barn interior.</p></div>
+          <span class="capture-dur">0:41</span>
+        </figcaption>
+      </figure>
+
+      <figure class="capture reveal">
+        <div class="capture-media">
+          <video preload="none" playsinline loop poster="dev-realm-racing-poster.jpg" aria-label="Night circuit racing gameplay capture">
+            <source src="dev-realm-racing-capture.mp4" type="video/mp4" />
+          </video>
+          <button class="capture-play" aria-label="Play night circuit racing capture"><span class="disc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span></button>
+          <div class="capture-bar"></div>
+        </div>
+        <figcaption>
+          <div><span class="kick">Racing · Vehicle systems</span><strong>Night circuit racing</strong>
+          <p>Arcade racing capture: checkpoint circuit with lap timing, speedometer and boost.</p></div>
+          <span class="capture-dur">0:35</span>
+        </figcaption>
+      </figure>
+
+      <figure class="capture reveal d1">
+        <div class="capture-media">
+          <video preload="none" playsinline loop poster="dev-realm-snowtown-poster.jpg" aria-label="Snowy town combat gameplay capture">
+            <source src="dev-realm-snowtown-capture.mp4" type="video/mp4" />
+          </video>
+          <button class="capture-play" aria-label="Play snowy town combat capture"><span class="disc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span></button>
+          <div class="capture-bar"></div>
+        </div>
+        <figcaption>
+          <div><span class="kick">Action · Boss encounter</span><strong>Snowy town combat</strong>
+          <p>Third person shooter gameplay in a snowy town, with weapon pickups, an enemy encounter and a boss fight.</p></div>
+          <span class="capture-dur">0:35</span>
+        </figcaption>
+      </figure>
+
+      <figure class="capture reveal">
+        <div class="capture-media">
+          <video preload="none" playsinline loop poster="dev-realm-tactical-poster.jpg" aria-label="Tactical FPS gameplay capture">
+            <source src="dev-realm-tactical-capture.mp4" type="video/mp4" />
+          </video>
+          <button class="capture-play" aria-label="Play tactical FPS capture"><span class="disc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span></button>
+          <div class="capture-bar"></div>
+        </div>
+        <figcaption>
+          <div><span class="kick">FPS · Squad systems</span><strong>Tactical FPS</strong>
+          <p>Tactical FPS capture: squad callouts, night vision and room clearing in a war torn container yard.</p></div>
+          <span class="capture-dur">0:25</span>
+        </figcaption>
+      </figure>
+
+      <figure class="capture reveal d1">
+        <div class="capture-media">
+          <video preload="none" playsinline loop poster="dev-realm-extraction-poster.jpg" aria-label="Extraction FPS gameplay capture">
+            <source src="dev-realm-extraction-capture.mp4" type="video/mp4" />
+          </video>
+          <button class="capture-play" aria-label="Play extraction FPS capture"><span class="disc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span></button>
+          <div class="capture-bar"></div>
+        </div>
+        <figcaption>
+          <div><span class="kick">FPS · Loot &amp; inventory</span><strong>Extraction FPS</strong>
+          <p>Extraction FPS capture: squad play around a vehicle, looting and inventory systems in an industrial yard.</p></div>
+          <span class="capture-dur">0:35</span>
+        </figcaption>
+      </figure>
+
+      <figure class="capture reveal">
+        <div class="capture-media">
+          <video preload="none" playsinline loop poster="dev-realm-forest-poster.jpg" aria-label="Forest environment capture">
+            <source src="dev-realm-forest-capture.mp4" type="video/mp4" />
+          </video>
+          <button class="capture-play" aria-label="Play forest environment capture"><span class="disc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span></button>
+          <div class="capture-bar"></div>
+        </div>
+        <figcaption>
+          <div><span class="kick">Environment · Lighting</span><strong>Forest clearing</strong>
+          <p>Environment capture: a ruined cabin in a forest clearing, with tall grass, fog and late light.</p></div>
+          <span class="capture-dur">0:40</span>
+        </figcaption>
+      </figure>
+
+      <figure class="capture reveal d1">
+        <div class="capture-media">
+          <video preload="none" playsinline loop poster="dev-realm-jungle-river-poster.jpg" aria-label="Jungle river environment capture">
+            <source src="dev-realm-jungle-river-capture.mp4" type="video/mp4" />
+          </video>
+          <button class="capture-play" aria-label="Play jungle river capture"><span class="disc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span></button>
+          <div class="capture-bar"></div>
+        </div>
+        <figcaption>
+          <div><span class="kick">Environment · Water</span><strong>Jungle river</strong>
+          <p>Environment capture: a boat journey down a dark jungle river at dusk, under dense canopy.</p></div>
+          <span class="capture-dur">0:15</span>
+        </figcaption>
+      </figure>
+
+      <figure class="capture wide reveal">
+        <div class="capture-media">
+          <video preload="none" playsinline loop poster="dev-realm-desert-poster.jpg" aria-label="Desert extraction prototype gameplay capture">
+            <source src="dev-realm-desert-capture.mp4" type="video/mp4" />
+          </video>
+          <button class="capture-play" aria-label="Play desert extraction prototype capture"><span class="disc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span></button>
+          <div class="capture-bar"></div>
+        </div>
+        <figcaption>
+          <div><span class="kick">Prototype · Extraction loop</span><strong>Desert extraction prototype</strong>
+          <p>Prototype capture: looting and rifle combat on open dunes against an extraction timer.</p></div>
+          <span class="capture-dur">0:30</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="gallery-head reveal">
+      <div>
+        <h3>UI concept suites</h3>
+        <p>Two interface systems, designed screen by screen.</p>
+      </div>
+    </div>
+
+    <article class="case reveal" style="border-top:0;padding-top:10px">
+      <button class="case-media" data-open="0" aria-label="Enlarge RPG in-game HUD concept">
+        <img src="dev-realm-rpg-ui-ingame-hud.jpg" alt="Dark fantasy RPG HUD with minimap, compass, party frame, health bar and quick slots" loading="lazy" />
+        <span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+      </button>
+      <div>
+        <p class="case-kicker">UI concept · PC RPG</p>
+        <h3>RPG Game UI / UX</h3>
+        <p>A complete interface language for a dark fantasy RPG: an in-game HUD that stays quiet until it matters, then speaks clearly. Compass and minimap for navigation, a grounded health and ability cluster, and loot and experience feedback that never covers the fight.</p>
+        <ul class="case-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Ability bars, quick slots and party frames with clear cooldown states</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Inventory and equipment panels designed for fast comparison</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Popup and entrance states that set tone without stopping play</li>
+        </ul>
+        <div class="case-meta"><span class="chip">HUD</span><span class="chip">Inventory</span><span class="chip">Equipment</span><span class="chip">Popups</span></div>
+      </div>
+    </article>
+
+    <article class="case flip reveal">
+      <button class="case-media" data-open="7" aria-label="Enlarge mobile action RPG boss fight HUD concept">
+        <img src="dev-realm-mobile-ui-boss-fight.jpg" alt="Mobile action RPG boss fight screen with virtual joystick, skill grid, health and mana orbs" loading="lazy" />
+        <span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+      </button>
+      <div>
+        <p class="case-kicker">UI concept · Mobile action RPG</p>
+        <h3>Mobile Action RPG UI / UX</h3>
+        <p>A thumb first interface for a dense action RPG: virtual joystick and attack cluster placed for real hands, a skill grid with readable cooldowns, and health and mana orbs you can judge from the corner of your eye during a boss fight.</p>
+        <ul class="case-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Touch HUD with party frames, minimap and boss health tracking</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Shop, level up, item enhancement and reward screens in one system</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Wireframe to final screen, so layout decisions stay testable</li>
+        </ul>
+        <div class="case-meta"><span class="chip">Touch HUD</span><span class="chip">Shop</span><span class="chip">Level Up</span><span class="chip">Boss Fight</span></div>
+      </div>
+    </article>
+
+    <div class="gallery-head reveal">
+      <div>
+        <h3>Screen gallery</h3>
+        <p>Every screen from both concept suites. Select a set, then click to enlarge.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter gallery">
+        <button class="filter" data-filter="all" aria-pressed="true">All screens</button>
+        <button class="filter" data-filter="rpg" aria-pressed="false">RPG UI</button>
+        <button class="filter" data-filter="mobile" aria-pressed="false">Mobile UI</button>
+      </div>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<!-- ================= GENRES ================= -->
+<section class="genres section-pad" id="genres">
+  <div class="wrap">
+    <div class="section-head split reveal">
+      <div>
+        <p class="eyebrow">Genre fit</p>
+        <h2>Where our systems <span class="accent">feel at home.</span></h2>
+      </div>
+      <p class="lede">Genres are really bundles of systems. These are the bundles we know how to build, tune and finish, whether you need one system or the whole game.</p>
+    </div>
+    <div class="genre-list reveal">
+      <div class="genre"><span class="genre-num">01</span><h3>RPG &amp; Action RPG</h3><p>Combat, abilities, inventory, equipment, quests and progression, with interfaces that keep deep systems readable.</p><span class="genre-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <div class="genre"><span class="genre-num">02</span><h3>Horror</h3><p>Tension through pacing, sound driven events, limited resources and encounters designed around what the player cannot see.</p><span class="genre-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <div class="genre"><span class="genre-num">03</span><h3>Platformers</h3><p>Tight movement, forgiving controls, readable levels and difficulty that ramps by teaching, never by ambush.</p><span class="genre-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <div class="genre"><span class="genre-num">04</span><h3>Simulators &amp; Strategy</h3><p>Economies, unit behaviour, management interfaces and the tools to balance them without rebuilding the game each time.</p><span class="genre-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <div class="genre"><span class="genre-num">05</span><h3>Fighting &amp; Action</h3><p>Responsive combat, animation state machines, hit feedback and effects that make every strike land with weight.</p><span class="genre-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <div class="genre"><span class="genre-num">06</span><h3>Mobile &amp; VR</h3><p>Touch and motion interfaces, session friendly loops and performance budgets respected from the first prototype.</p><span class="genre-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="section-pad" id="process">
+  <div class="wrap">
+    <div class="section-head split reveal">
+      <div>
+        <p class="eyebrow">How we work</p>
+        <h2>Small first build. <span class="accent">Proof before promises.</span></h2>
+      </div>
+      <p class="lede">Hiring a studio is a leap of faith. We shrink the leap: agree the smallest useful build, play it together, then decide the next step with evidence in hand.</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <span class="step-num">Step 01</span>
+        <h3>Listen and scope</h3>
+        <p>Tell us the game, the problem and the deadline. We reply with honest fit, the risks we see, and a small first build that proves the hardest part.</p>
+        <div class="deliver">You get · <b>Written scope &amp; terms</b></div>
+      </article>
+      <article class="step reveal d1">
+        <span class="step-num">Step 02</span>
+        <h3>First playable build</h3>
+        <p>We build the core slice in your engine: one system, one level, one screen flow. Playable in your hands, not a slide deck.</p>
+        <div class="deliver">You get · <b>A build you can play</b></div>
+      </article>
+      <article class="step reveal d2">
+        <span class="step-num">Step 03</span>
+        <h3>Build in the open</h3>
+        <p>Short progress videos and clear written notes as work lands. You always know what is done, what is next and what changed.</p>
+        <div class="deliver">You get · <b>Videos &amp; clear notes</b></div>
+      </article>
+      <article class="step reveal d3">
+        <span class="step-num">Step 04</span>
+        <h3>Polish and handover</h3>
+        <p>Bug fixing, tuning and documentation so your team can keep building without us. Clean project, clear structure, no mystery code.</p>
+        <div class="deliver">You get · <b>Clean, documented project</b></div>
+      </article>
+    </div>
+    <div class="trust">
+      <div class="trust-item reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
+        <div><h3>Terms before work</h3><p>Scope, timeline and terms agreed in writing before build work begins. No surprises halfway through.</p></div>
+      </div>
+      <div class="trust-item reveal d1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5v-7Z"/></svg>
+        <div><h3>Playable proof</h3><p>Progress shown as builds and short videos you can judge yourself, not status reports you have to take on trust.</p></div>
+      </div>
+      <div class="trust-item reveal d2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+        <div><h3>Direct communication</h3><p>You talk to the people building your game, by email or Discord, with plain answers about what is possible.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about section-pad" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-media reveal">
+        <div class="frame"><img src="logo-full.jpg" alt="Dev Realm Studios logo: silver and orange DR monogram with a castle silhouette" loading="lazy" /></div>
+      </div>
+      <div class="about-copy reveal d1">
+        <p class="eyebrow">About the studio</p>
+        <h2>A realm built for <span class="accent">games that need finishing.</span></h2>
+        <p style="margin-top:22px">Dev Realm Studios is a game development studio working in <strong>Unity, Unreal Engine and Godot</strong>, with gameplay programming and UI at the core and coverage across level design, tools, multiplayer, mobile, VR, technical art systems, VFX, animation systems, optimization, porting, QA and demo finishing.</p>
+        <p>Most projects do not fail for lack of ideas. They stall on a system that will not behave, a demo that is ninety percent done, or an interface players cannot read. That is the work we take on: <strong>the hard middle of game development</strong>, handled with clear process and playable proof at every step.</p>
+        <p>We pitch only work we can honestly deliver. If your project needs something outside our strengths, we will say so early and point you in a better direction.</p>
+        <div class="who">
+          <div><strong>Solo &amp; small indie teams</strong><span>A demo to finish, a prototype to prove, or one system blocking the whole game.</span></div>
+          <div><strong>Studios needing extra hands</strong><span>A department covered for a milestone, without a long hiring process.</span></div>
+          <div><strong>Founders with a concept</strong><span>A playable first build that turns an idea into something investors and players can judge.</span></div>
+        </div>
+        <div class="engine-row">
+          <span class="chip"><i></i>Unity</span>
+          <span class="chip"><i></i>Unreal Engine</span>
+          <span class="chip"><i></i>Godot</span>
+          <span class="chip"><i></i>PC</span>
+          <span class="chip"><i></i>Mobile</span>
+          <span class="chip"><i></i>VR</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section-pad" id="faq">
+  <div class="wrap">
+    <div class="faq-grid">
+      <div class="faq-side reveal">
+        <p class="eyebrow">Questions</p>
+        <h2>Before you <span class="accent">enter the realm.</span></h2>
+        <p class="lede">Straight answers to the things clients ask first. Anything else, ask us directly and we will reply in plain language.</p>
+        <a class="btn btn-primary" href="#contact">Ask about your project
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="reveal d1" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Which engines do you work in?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="faq-a"><p>Unity, Unreal Engine and Godot. If your project already lives in one of them, we build inside your project and your conventions. If you are starting fresh, we will recommend the engine that fits your game, your platforms and your budget, and explain why.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Can you join a project that is already underway?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="faq-a"><p>Yes, that is much of our work: a demo to finish, a system to solve, a milestone that needs another department covered. We start by reviewing what exists, then agree a small first build so you can judge the fit before committing further.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How does a project start?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="faq-a"><p>Send the brief form below or email us directly. We reply with honest fit, the risks we see and a proposed small first build. Scope and terms are agreed in writing before any build work begins.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How do you handle budget and pricing?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="faq-a"><p>Share a budget range in your brief and we will shape the scope to fit it, starting with the smallest build that proves value. Terms are written down before work starts, so the commercial side is settled and clear from day one.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How will I see progress?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="faq-a"><p>As playable builds, short videos and clear written notes. You will always know what is done, what is next and what changed, and you can play the work yourself rather than reading about it.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What if my project is not a fit?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="faq-a"><p>We will tell you early and plainly. We only take on work we can honestly deliver well, and if another route serves your game better, we would rather say so than sell you the wrong thing.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact section-pad" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <p class="eyebrow">Start a project</p>
+        <h2>Tell us about <span class="accent">your game.</span></h2>
+        <p class="lede">A few honest lines beat a long document. What are you building, where is it stuck, and what would a good first build prove? We reply with fit, risks and a proposed first step.</p>
+        <div class="contact-cards">
+          <a class="contact-card" href="mailto:samuelayanfease@gmail.com?subject=Project%20enquiry%20for%20Dev%20Realm%20Studios&amp;body=Hello%20Dev%20Realm%20Studios%2C%0A%0AI%20would%20like%20to%20talk%20about%20a%20project.%0A%0AProject%3A%0AEngine%3A%0ATimeline%3A%0ABudget%20range%3A%0A%0AName%3A%0A">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <span><small>Email the studio</small><strong>samuelayanfease@gmail.com</strong></span>
+            <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          </a>
+          <button class="contact-card copy-email" type="button" data-copy-email aria-label="Copy the studio email address samuelayanfease@gmail.com">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+            <span><small>No mail app? Copy our address</small><strong>samuelayanfease@gmail.com</strong></span>
+            <span class="go" data-copy-label>Copy</span>
+          </button>
+          <a class="contact-card" href="https://discord.gg/R5T3WWAe6r" target="_blank" rel="noopener noreferrer">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.6"/></svg></span>
+            <span><small>Discord server</small><strong>See past work &amp; talk to us</strong></span>
+            <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          </a>
+          <a class="contact-card" href="https://indieguild.dev/c/dev-realm-studios" target="_blank" rel="noopener noreferrer">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
+            <span><small>IndieGuild profile</small><strong>Dev Realm Studios on IndieGuild</strong></span>
+            <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          </a>
+        </div>
+        <div class="next-steps">
+          <h3>What happens next</h3>
+          <ol>
+            <li>We read your brief and reply with honest fit.</li>
+            <li>We propose a small first playable build and written terms.</li>
+            <li>You play the proof, then decide the next step.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="form-panel reveal d1">
+        <h3>Project brief</h3>
+        <p>Fill this in, then choose how to send it: Gmail in your browser, your mail app, Outlook, or copy the brief and paste it anywhere. Every option arrives at samuelayanfease@gmail.com with your brief already written.</p>
+        <form id="briefForm" novalidate action="mailto:samuelayanfease@gmail.com?subject=Project%20brief%20for%20Dev%20Realm%20Studios" method="post" enctype="text/plain">
+          <div class="form-grid">
+            <div class="field">
+              <label for="fName">Your name <em>*</em></label>
+              <input id="fName" name="name" type="text" placeholder="Jane Developer" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="fEmail">Email <em>*</em></label>
+              <input id="fEmail" name="email" type="email" placeholder="you@studio.com" autocomplete="email" required />
+            </div>
+            <div class="field full">
+              <label for="fOverview">Project overview <em>*</em></label>
+              <textarea id="fOverview" name="overview" placeholder="What are you building, where is it stuck, and what should a first build prove?" required></textarea>
+            </div>
+            <div class="field">
+              <label for="fType">Project type</label>
+              <select id="fType" name="type">
+                <option>Full game / prototype build</option>
+                <option>Demo finishing</option>
+                <option>Gameplay system</option>
+                <option>UI / UX design &amp; implementation</option>
+                <option>Level design</option>
+                <option>Multiplayer</option>
+                <option>Mobile / VR</option>
+                <option>Tools &amp; pipeline</option>
+                <option>Optimization / porting / QA</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fGenre">Genre</label>
+              <select id="fGenre" name="genre">
+                <option>RPG / Action RPG</option>
+                <option>Horror</option>
+                <option>Platformer</option>
+                <option>Simulator / Strategy</option>
+                <option>Fighting / Action</option>
+                <option>Mobile / VR</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fEngine">Engine</label>
+              <select id="fEngine" name="engine">
+                <option>Unity</option>
+                <option>Unreal Engine</option>
+                <option>Godot</option>
+                <option>Not decided, advise me</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fBudget">Budget range</label>
+              <select id="fBudget" name="budget">
+                <option>Under $1,000</option>
+                <option>$1,000 – $5,000</option>
+                <option>$5,000 – $15,000</option>
+                <option>$15,000 – $50,000</option>
+                <option>$50,000+</option>
+                <option>Prefer to discuss</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fTimeline">Timeline</label>
+              <select id="fTimeline" name="timeline">
+                <option>As soon as possible</option>
+                <option>Within 1 month</option>
+                <option>1 – 3 months</option>
+                <option>3+ months</option>
+                <option>Flexible</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fDiscord">Discord <span style="color:var(--faint);letter-spacing:.05em;text-transform:none">(optional)</span></label>
+              <input id="fDiscord" name="discord" type="text" placeholder="yourname" autocomplete="off" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Prepare my brief to send
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></svg></button>
+            <button class="btn btn-ghost" type="button" id="copyBrief">Copy brief instead</button>
+          </div>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          <div class="send-panel" id="sendPanel">
+            <h4 id="sendPanelTitle" tabindex="-1">Your brief is ready. Choose how to send it.</h4>
+            <p>Each button opens a message to <strong>samuelayanfease@gmail.com</strong> with the subject and your brief already filled in. Just press send there. If a button does nothing on your device, copy the brief below and paste it into any email or our Discord.</p>
+            <div class="send-options">
+              <a class="btn btn-primary" id="sendGmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=samuelayanfease@gmail.com" target="_blank" rel="noopener noreferrer">Send with Gmail in your browser</a>
+              <div class="send-alt">
+                <a class="btn btn-ghost" id="sendMailto" href="mailto:samuelayanfease@gmail.com">Open my mail app</a>
+                <a class="btn btn-ghost" id="sendOutlook" href="https://outlook.live.com/mail/0/deeplink/compose?to=samuelayanfease@gmail.com" target="_blank" rel="noopener noreferrer">Send with Outlook</a>
+              </div>
+              <button class="btn btn-ghost" type="button" id="copyBrief2">Copy the brief text</button>
+              <button class="btn btn-ghost" type="button" data-copy-email>Copy our email address</button>
+            </div>
+            <label for="briefPreview">Your brief, ready to copy by hand</label>
+            <textarea class="brief-preview" id="briefPreview" readonly></textarea>
+          </div>
+          <p class="form-note">Nothing is sent from this page itself. Your brief goes out only when you press send in Gmail, Outlook or your mail app, so you always see exactly what we receive.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="logo-mark.png" alt="Dev Realm Studios" />
+        <p>Game development studio building gameplay systems and UI in Unity, Unreal Engine and Godot. Relentless quality. Precision craft.</p>
+      </div>
+      <div>
+        <h4>Studio</h4>
+        <ul class="footer-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#work">Selected work</a></li>
+          <li><a href="#process">How we work</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul class="footer-links">
+          <li><a href="#services">Gameplay programming</a></li>
+          <li><a href="#services">UI / UX</a></li>
+          <li><a href="#services">Level design</a></li>
+          <li><a href="#services">Multiplayer</a></li>
+          <li><a href="#services">Demo finishing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:samuelayanfease@gmail.com?subject=Project%20enquiry%20for%20Dev%20Realm%20Studios&amp;body=Hello%20Dev%20Realm%20Studios%2C%0A%0AI%20would%20like%20to%20talk%20about%20a%20project.%0A%0AProject%3A%0AEngine%3A%0ATimeline%3A%0ABudget%20range%3A%0A%0AName%3A%0A">samuelayanfease@gmail.com</a></li>
+          <li><a href="https://discord.gg/R5T3WWAe6r" target="_blank" rel="noopener noreferrer">Discord server</a></li>
+          <li><a href="https://indieguild.dev/c/dev-realm-studios" target="_blank" rel="noopener noreferrer">IndieGuild profile</a></li>
+          <li><a href="#contact">Start a project</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Dev Realm Studios. All rights reserved.</span>
+      <span class="mono">Unity · Unreal Engine · Godot</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screen viewer">
+  <div class="lb-top">
+    <div><span id="lbKicker">UI concept</span><strong id="lbTitle">Screen</strong></div>
+    <button class="lb-btn" id="lbClose" aria-label="Close viewer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="lb-stage">
+    <button class="lb-btn" id="lbPrev" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+    <img id="lbImg" src="dev-realm-rpg-ui-ingame-hud.jpg" alt="Enlarged portfolio screen" />
+    <button class="lb-btn" id="lbNext" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+  </div>
+  <div class="lb-count" id="lbCount"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* Nav */
+  var nav = document.getElementById("nav");
+  function onScroll(){ nav.classList.toggle("scrolled", window.scrollY > 24); }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  var burger = document.getElementById("burger"), menu = document.getElementById("mobileMenu");
+  function setMenu(open){
+    menu.classList.toggle("open", open);
+    burger.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  burger.addEventListener("click", function(){ setMenu(!menu.classList.contains("open")); });
+  menu.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ setMenu(false); }); });
+
+  /* Active nav link */
+  var links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+  if ("IntersectionObserver" in window) {
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          links.forEach(function(a){ a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id); });
+        }
+      });
+    }, {rootMargin:"-38% 0px -55% 0px"});
+    sections.forEach(function(s){ navObs.observe(s); });
+  }
+
+  /* Reveal */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduced) {
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); revObs.unobserve(e.target); }
+      });
+    }, {threshold:.12, rootMargin:"0px 0px -40px 0px"});
+    revealEls.forEach(function(el){ revObs.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* Marquee: duplicate for seamless loop */
+  var track = document.getElementById("marqueeTrack");
+  track.innerHTML += track.innerHTML;
+
+  /* Gallery data */
+  var screens = [
+    {src:"dev-realm-rpg-ui-ingame-hud.jpg", set:"rpg", title:"In-game HUD", kicker:"RPG UI concept", alt:"Dark fantasy RPG HUD with minimap, compass, health bar and quick slots"},
+    {src:"dev-realm-rpg-ui-cover.jpg", set:"rpg", title:"Concept cover", kicker:"RPG UI concept", alt:"RPG game UI UX concept cover with a lone figure entering a dark forest archway"},
+    {src:"dev-realm-rpg-ui-entrance.jpg", set:"rpg", title:"Dungeon entrance", kicker:"RPG UI concept", alt:"RPG dungeon entrance screen concept"},
+    {src:"dev-realm-rpg-ui-full-screen.jpg", set:"rpg", title:"Full screen menu", kicker:"RPG UI concept", alt:"RPG full screen menu concept"},
+    {src:"dev-realm-rpg-ui-inventory-panels.jpg", set:"rpg", title:"Inventory & equipment", kicker:"RPG UI concept", alt:"RPG inventory and equipment panels concept"},
+    {src:"dev-realm-rpg-ui-popup.jpg", set:"rpg", title:"Popup states", kicker:"RPG UI concept", alt:"RPG popup and notification states concept"},
+    {src:"dev-realm-rpg-ui-full-screen-alt.jpg", set:"rpg", title:"Character screen", kicker:"RPG UI concept", alt:"RPG character screen concept, alternate layout"},
+    {src:"dev-realm-mobile-ui-boss-fight.jpg", set:"mobile", title:"Boss fight HUD", kicker:"Mobile UI concept", alt:"Mobile action RPG boss fight HUD with touch controls and skill grid"},
+    {src:"dev-realm-mobile-ui-shop.jpg", set:"mobile", title:"Potion shop", kicker:"Mobile UI concept", alt:"Mobile action RPG shop screen with item list and inventory"},
+    {src:"dev-realm-mobile-ui-level-up.jpg", set:"mobile", title:"Level up", kicker:"Mobile UI concept", alt:"Mobile action RPG level up screen concept"},
+    {src:"dev-realm-mobile-ui-enhancement.jpg", set:"mobile", title:"Item enhancement", kicker:"Mobile UI concept", alt:"Mobile action RPG item enhancement screen concept"},
+    {src:"dev-realm-mobile-ui-item-acquired.jpg", set:"mobile", title:"Item acquired", kicker:"Mobile UI concept", alt:"Mobile action RPG item acquired reward screen concept"},
+    {src:"dev-realm-mobile-ui-wireframe.jpg", set:"mobile", title:"HUD wireframe", kicker:"Mobile UI concept", alt:"Mobile action RPG HUD wireframe layout"}
+  ];
+  var gallery = document.getElementById("gallery");
+  screens.forEach(function(s, i){
+    var fig = document.createElement("button");
+    fig.className = "shot";
+    fig.setAttribute("data-set", s.set);
+    fig.setAttribute("data-open", String(i));
+    fig.setAttribute("aria-label", "Enlarge " + s.title + " (" + s.kicker + ")");
+    fig.innerHTML = '<img src="' + s.src + '" alt="' + s.alt + '" loading="lazy" />' +
+      '<figcaption><strong>' + s.title + '</strong><span>' + (s.set === "rpg" ? "RPG UI" : "Mobile UI") + '</span></figcaption>';
+    gallery.appendChild(fig);
+  });
+
+  /* Filters */
+  var filters = document.querySelectorAll(".filter");
+  filters.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      filters.forEach(function(b){ b.setAttribute("aria-pressed", String(b === btn)); });
+      var f = btn.getAttribute("data-filter");
+      gallery.querySelectorAll(".shot").forEach(function(shot){
+        shot.hidden = !(f === "all" || shot.getAttribute("data-set") === f);
+      });
+    });
+  });
+
+  /* Lightbox */
+  var lb = document.getElementById("lightbox"), lbImg = document.getElementById("lbImg"),
+      lbTitle = document.getElementById("lbTitle"), lbKicker = document.getElementById("lbKicker"),
+      lbCount = document.getElementById("lbCount"), current = 0, lastFocus = null;
+  function visibleIndices(){
+    var active = document.querySelector('.filter[aria-pressed="true"]').getAttribute("data-filter");
+    var out = [];
+    screens.forEach(function(s, i){ if (active === "all" || s.set === active) out.push(i); });
+    return out;
+  }
+  function show(i){
+    current = i;
+    var s = screens[i];
+    lbImg.src = s.src; lbImg.alt = s.alt;
+    lbTitle.textContent = s.title; lbKicker.textContent = s.kicker;
+    var vis = visibleIndices();
+    lbCount.textContent = (vis.indexOf(i) + 1) + " / " + vis.length;
+  }
+  function openLb(i){
+    lastFocus = document.activeElement;
+    show(i);
+    lb.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("lbClose").focus();
+  }
+  function closeLb(){
+    lb.classList.remove("open");
+    document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  }
+  function step(dir){
+    var vis = visibleIndices();
+    var pos = vis.indexOf(current);
+    if (pos === -1) pos = 0;
+    show(vis[(pos + dir + vis.length) % vis.length]);
+  }
+  document.querySelectorAll("[data-open]").forEach(function(el){
+    el.addEventListener("click", function(){ openLb(parseInt(el.getAttribute("data-open"), 10)); });
+  });
+  document.getElementById("lbClose").addEventListener("click", closeLb);
+  document.getElementById("lbPrev").addEventListener("click", function(){ step(-1); });
+  document.getElementById("lbNext").addEventListener("click", function(){ step(1); });
+  lb.addEventListener("click", function(e){ if (e.target === lb) closeLb(); });
+  document.addEventListener("keydown", function(e){
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") closeLb();
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
+  });
+  var touchX = null;
+  lb.addEventListener("touchstart", function(e){ touchX = e.changedTouches[0].clientX; }, {passive:true});
+  lb.addEventListener("touchend", function(e){
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 48) step(dx < 0 ? 1 : -1);
+    touchX = null;
+  }, {passive:true});
+
+  /* Gameplay captures: click to play, custom controls, one at a time */
+  var captures = Array.prototype.slice.call(document.querySelectorAll(".capture"));
+  function fmtTime(s){
+    if (!isFinite(s) || s < 0) s = 0;
+    var m = Math.floor(s / 60), sec = Math.floor(s % 60);
+    return m + ":" + (sec < 10 ? "0" : "") + sec;
+  }
+  captures.forEach(function(cap){
+    var video = cap.querySelector("video");
+    var playBtn = cap.querySelector(".capture-play");
+    var bar = cap.querySelector(".capture-bar");
+    var title = cap.querySelector("figcaption strong").textContent;
+    bar.innerHTML =
+      '<button type="button" class="cap-toggle" aria-label="Pause ' + title + ' capture">' +
+        '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>' +
+      '<button type="button" class="capture-track" aria-label="Seek in ' + title + ' capture"><span class="rail"><span class="fill"></span></span></button>' +
+      '<span class="capture-time">0:00</span>' +
+      '<button type="button" class="cap-mute" aria-label="Mute ' + title + ' capture">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none"/><path class="cap-waves" d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg></button>' +
+      '<button type="button" class="cap-full" aria-label="View ' + title + ' capture fullscreen">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>';
+    var toggle = bar.querySelector(".cap-toggle");
+    var track = bar.querySelector(".capture-track");
+    var fill = bar.querySelector(".fill");
+    var time = bar.querySelector(".capture-time");
+    var mute = bar.querySelector(".cap-mute");
+    var waves = bar.querySelector(".cap-waves");
+    function syncToggle(){
+      var paused = video.paused;
+      toggle.innerHTML = paused
+        ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
+      toggle.setAttribute("aria-label", (paused ? "Play " : "Pause ") + title + " capture");
+      cap.classList.toggle("playing", !paused);
+      cap.classList.toggle("paused", paused && cap.classList.contains("started"));
+    }
+    function play(){
+      captures.forEach(function(other){
+        if (other !== cap) { var v = other.querySelector("video"); if (!v.paused) v.pause(); }
+      });
+      cap.classList.add("started");
+      var p = video.play();
+      if (p && p.catch) p.catch(function(){});
+    }
+    playBtn.addEventListener("click", play);
+    video.addEventListener("click", function(){ video.paused ? play() : video.pause(); });
+    toggle.addEventListener("click", function(){ video.paused ? play() : video.pause(); });
+    video.addEventListener("play", syncToggle);
+    video.addEventListener("pause", syncToggle);
+    video.addEventListener("timeupdate", function(){
+      if (video.duration) fill.style.width = (video.currentTime / video.duration * 100) + "%";
+      time.textContent = fmtTime(video.currentTime) + " / " + fmtTime(video.duration);
+    });
+    video.addEventListener("loadedmetadata", function(){
+      time.textContent = "0:00 / " + fmtTime(video.duration);
+    });
+    track.addEventListener("click", function(e){
+      if (!video.duration) return;
+      var r = track.getBoundingClientRect();
+      var ratio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      video.currentTime = ratio * video.duration;
+    });
+    mute.addEventListener("click", function(){
+      video.muted = !video.muted;
+      waves.style.display = video.muted ? "none" : "";
+      mute.setAttribute("aria-label", (video.muted ? "Unmute " : "Mute ") + title + " capture");
+    });
+    bar.querySelector(".cap-full").addEventListener("click", function(){
+      var media = cap.querySelector(".capture-media");
+      if (media.requestFullscreen) media.requestFullscreen();
+      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    });
+    syncToggle();
+  });
+  if ("IntersectionObserver" in window) {
+    var capObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) {
+          var v = e.target.querySelector("video");
+          if (v && !v.paused) v.pause();
+        }
+      });
+    }, {threshold:.25});
+    captures.forEach(function(cap){ capObs.observe(cap); });
+  }
+
+  /* FAQ */
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var q = item.querySelector(".faq-q"), a = item.querySelector(".faq-a");
+    q.addEventListener("click", function(){
+      var open = item.classList.contains("open");
+      document.querySelectorAll(".faq-item.open").forEach(function(other){
+        other.classList.remove("open");
+        other.querySelector(".faq-a").style.maxHeight = "0px";
+        other.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+      });
+      if (!open) {
+        item.classList.add("open");
+        a.style.maxHeight = a.scrollHeight + "px";
+        q.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  /* Brief form: build a ready to send message, then let the visitor
+     pick Gmail, their mail app, Outlook, or copy and paste. Real links
+     the visitor taps work far more reliably than a scripted mailto,
+     which silently does nothing without a default mail app. */
+  var STUDIO_EMAIL = "samuelayanfease@gmail.com";
+  var form = document.getElementById("briefForm"), status = document.getElementById("formStatus");
+  var sendPanel = document.getElementById("sendPanel"), briefPreview = document.getElementById("briefPreview");
+  function val(id){ return document.getElementById(id).value.trim(); }
+  function buildSubject(){
+    return "Project brief: " + val("fType") + " (" + val("fEngine") + ")";
+  }
+  function buildBrief(){
+    var lines = [
+      "Hello Dev Realm Studios,",
+      "",
+      "Project overview:",
+      val("fOverview"),
+      "",
+      "Project type: " + val("fType"),
+      "Genre: " + val("fGenre"),
+      "Engine: " + val("fEngine"),
+      "Budget range: " + val("fBudget"),
+      "Timeline: " + val("fTimeline")
+    ];
+    if (val("fDiscord")) lines.push("Discord: " + val("fDiscord"));
+    lines.push("", "Name: " + val("fName"), "Email: " + val("fEmail"));
+    return lines.join("\n");
+  }
+  function validate(){
+    var checks = [
+      {id:"fName", ok: !!val("fName"), label:"your name"},
+      {id:"fEmail", ok: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("fEmail")), label:"a valid email"},
+      {id:"fOverview", ok: !!val("fOverview"), label:"a project overview"}
+    ];
+    var missing = checks.filter(function(c){ return !c.ok; });
+    checks.forEach(function(c){
+      document.getElementById(c.id).setAttribute("aria-invalid", String(!c.ok));
+    });
+    return missing;
+  }
+  function setStatus(kind, msg){
+    status.className = "form-status show " + kind;
+    status.textContent = msg;
+  }
+  function refreshSendLinks(){
+    var subject = encodeURIComponent(buildSubject());
+    var body = encodeURIComponent(buildBrief());
+    document.getElementById("sendGmail").href =
+      "https://mail.google.com/mail/?view=cm&fs=1&to=" + STUDIO_EMAIL + "&su=" + subject + "&body=" + body;
+    document.getElementById("sendMailto").href =
+      "mailto:" + STUDIO_EMAIL + "?subject=" + subject + "&body=" + body;
+    document.getElementById("sendOutlook").href =
+      "https://outlook.live.com/mail/0/deeplink/compose?to=" + STUDIO_EMAIL + "&subject=" + subject + "&body=" + body;
+    briefPreview.value = "To: " + STUDIO_EMAIL + "\nSubject: " + buildSubject() + "\n\n" + buildBrief();
+  }
+  function showSendPanel(){
+    refreshSendLinks();
+    sendPanel.classList.add("show");
+  }
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var missing = validate();
+    if (missing.length) {
+      setStatus("err", "Almost there. Please add " +
+        missing.map(function(c){ return c.label; }).join(", ") + " so we can reply properly.");
+      document.getElementById(missing[0].id).focus();
+      return;
+    }
+    showSendPanel();
+    setStatus("ok", "Your brief is ready below. Tap Send with Gmail, Open my mail app, or Send with Outlook, then press send there. No mail app? Copy the brief and paste it into any email to " + STUDIO_EMAIL + ".");
+    document.getElementById("sendPanelTitle").focus({preventScroll:true});
+    sendPanel.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"nearest"});
+  });
+  /* Keep the send links in step if the brief is edited after preparing it */
+  form.addEventListener("input", function(){
+    if (sendPanel.classList.contains("show")) refreshSendLinks();
+  });
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function(){ return true; },
+        function(){ return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "0"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyBrief(){
+    var missing = validate();
+    if (missing.length) {
+      setStatus("err", "Almost there. Please add " +
+        missing.map(function(c){ return c.label; }).join(", ") + " before copying the brief.");
+      document.getElementById(missing[0].id).focus();
+      return;
+    }
+    showSendPanel();
+    copyText(buildBrief()).then(function(ok){
+      if (ok) {
+        setStatus("ok", "Brief copied. Paste it into an email to " + STUDIO_EMAIL + " or into our Discord server, then press send.");
+      } else {
+        setStatus("err", "Copy was blocked by this browser. Your brief is shown in the box below, already selected: press Ctrl+C (or long press, then Copy), then paste it into an email to " + STUDIO_EMAIL + ".");
+        briefPreview.focus(); briefPreview.select();
+      }
+    });
+  }
+  document.getElementById("copyBrief").addEventListener("click", copyBrief);
+  document.getElementById("copyBrief2").addEventListener("click", copyBrief);
+  document.querySelectorAll("[data-copy-email]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var label = btn.querySelector("[data-copy-label]");
+      copyText(STUDIO_EMAIL).then(function(ok){
+        if (ok) {
+          if (label) { label.textContent = "Copied"; setTimeout(function(){ label.textContent = "Copy"; }, 2600); }
+          setStatus("ok", "Email address copied: " + STUDIO_EMAIL + ". Paste it into Gmail, Outlook or any mail app to write to us.");
+        } else {
+          setStatus("err", "Copy was blocked by this browser. Our email address is " + STUDIO_EMAIL + " — please type or long press to copy it.");
+        }
+        status.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"nearest"});
+      });
+    });
+  });
+
+  /* Ember particles in hero */
+  var canvas = document.getElementById("embers");
+  if (canvas && !reduced) {
+    var ctx = canvas.getContext("2d"), parts = [], W = 0, H = 0, raf = null;
+    function resize(){
+      var hero = canvas.parentElement;
+      W = canvas.width = hero.offsetWidth;
+      H = canvas.height = hero.offsetHeight;
+    }
+    function spawn(init){
+      return {
+        x: Math.random() * W,
+        y: init ? Math.random() * H : H + 6,
+        r: .7 + Math.random() * 1.9,
+        vy: .22 + Math.random() * .55,
+        vx: (Math.random() - .5) * .28,
+        a: .18 + Math.random() * .55,
+        ph: Math.random() * Math.PI * 2
+      };
+    }
+    function tick(t){
+      ctx.clearRect(0, 0, W, H);
+      parts.forEach(function(p, i){
+        p.y -= p.vy;
+        p.x += p.vx + Math.sin(t / 900 + p.ph) * .16;
+        if (p.y < -8 || p.x < -8 || p.x > W + 8) parts[i] = spawn(false);
+        var flicker = .72 + .28 * Math.sin(t / 320 + p.ph * 3);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(246,162,60," + (p.a * flicker).toFixed(3) + ")";
+        ctx.shadowColor = "rgba(224,123,42,.8)";
+        ctx.shadowBlur = 7;
+        ctx.fill();
+      });
+      raf = requestAnimationFrame(tick);
+    }
+    resize();
+    var count = Math.min(64, Math.max(26, Math.floor(W / 22)));
+    for (var i = 0; i < count; i++) parts.push(spawn(true));
+    raf = requestAnimationFrame(tick);
+    window.addEventListener("resize", resize);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting && !raf) raf = requestAnimationFrame(tick);
+          if (!e.isIntersecting && raf) { cancelAnimationFrame(raf); raf = null; }
+        });
+      }).observe(canvas);
+    }
+  }
+})();
+</script>
+</body>
+</html>
